@@ -29,7 +29,8 @@ Because no pair qualified, the strategy was never traded: the frozen out-of-samp
 
 Instrument model: a hypothetical **spot long/short simulation** (borrow assumed available at a flat rate, short proceeds locked as collateral). It is not an executable futures strategy.
 
-<!-- ## Exploratory follow-up (post hoc)
+<!--
+## Exploratory follow-up (post hoc)
 
 After the prespecified test returned no pairs, I added a separate walk-forward analysis on the **development period only**, to ask whether re-selecting pairs every 30 days finds anything the full-period selection missed. It was chosen *after* seeing the null, so it is exploratory and not confirmatory. The final test period remains untouched.
 
@@ -44,6 +45,11 @@ Note that Holm controls false positives within each 30-day window, not across wi
 
 Requires Python 3.9+, internet access for the data download, and the packages in `requirements.txt`.
 
+<!--
+Line removed from the code block below, put back to restore:
+python3 -m src.Exploratory         # optional post hoc walk-forward (development period)
+-->
+
 ```bash
 pip install -r requirements.txt
 
@@ -51,7 +57,6 @@ python3 -m src.Cli download        # raw files to data/raw (immutable), provenan
 python3 -m src.Cli process         # cleaned dataset, data_quality.csv, exclusion_log.csv
 python3 -m pytest -q               # accounting, timing and risk tests
 python3 -m src.Cli run             # tables and figures to results/
-python3 -m src.Exploratory         # optional post hoc walk-forward (development period)
 
 # offline pipeline check on SYNTHETIC data (clearly labelled, writes to results_synthetic/)
 python3 -m src.Cli synthetic
@@ -61,6 +66,11 @@ python3 -m src.Cli run --synthetic
 `run` takes roughly 30–60 minutes and prints nothing until it finishes. Raw data are not redistributed: rebuild them with the commands above and check Binance's data terms before sharing.
 
 ## Project structure
+
+<!--
+Line removed from the listing below, put back to restore (after Pipeline.py):
+  Exploratory.py            post hoc walk-forward on the development period
+-->
 
 ```
 config/baseline.yaml        every rule, window, cost and limit
@@ -77,7 +87,6 @@ src/
   Regimes.py                regime labels and rolling diagnostics
   Plots.py                  figures
   Pipeline.py               end-to-end run
-  Exploratory.py            post hoc walk-forward on the development period
   Synthetic.py              synthetic data for pipeline testing
   LiveFeed.py               paper-trading adapter (not yet run live)
   Cli.py                    command-line entry point
@@ -94,7 +103,7 @@ Outputs include `results/tables/pair_selection_development.csv` (every test with
 - **Hourly bars** hide intrabar moves and stop-level gaps. Fills are idealised (atomic two-leg fills by default; a failed-second-leg stress test is included).
 - **Spot-with-borrow idealisation.** Real shorting involves borrow availability and changing rates; perpetual futures would add funding costs.
 - **Test power.** Engle-Granger tests have limited power, especially for slowly mean-reverting spreads. A failure to reject is not proof that no relationship exists.
-- **Exploratory results** (above) are post hoc and must not be read as confirmed findings.
+<!-- - **Exploratory results** (above) are post hoc and must not be read as confirmed findings. -->
 - **Live paper trading** is implemented but has not been run against the live Binance stream.
 
 ## Disclaimer
