@@ -29,7 +29,7 @@ Because no pair qualified, the strategy was never traded: the frozen out-of-samp
 
 Instrument model: a hypothetical **spot long/short simulation** (borrow assumed available at a flat rate, short proceeds locked as collateral). It is not an executable futures strategy.
 
-## Exploratory follow-up (post hoc)
+<!-- ## Exploratory follow-up (post hoc)
 
 After the prespecified test returned no pairs, I added a separate walk-forward analysis on the **development period only**, to ask whether re-selecting pairs every 30 days finds anything the full-period selection missed. It was chosen *after* seeing the null, so it is exploratory and not confirmatory. The final test period remains untouched.
 
@@ -38,6 +38,7 @@ python3 -m src.Exploratory     # writes to results/exploratory/
 ```
 
 Note that Holm controls false positives within each 30-day window, not across windows, so about 5% of windows would show a pair by chance even if no true pairs exist. `summary.json` reports the number of windows with pairs next to that chance expectation.
+-->
 
 ## Reproducing the results
 
